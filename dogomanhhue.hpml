@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đồ gỗ Mạnh Huệ - Nội thất gỗ cao cấp</title>
+  <meta name="description" content="Đồ gỗ Mạnh Huệ - Cung cấp đồ gỗ nội thất chất lượng cao, thiết kế tinh xảo, phục vụ toàn quốc." />
+  <style>
+    :root{
+      --bg:#fbfbfb; --card:#fff; --accent:#6b4f2a; --muted:#6b6b6b;
+      --radius:12px; --shadow: 0 6px 18px rgba(34,34,34,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.5}
+    header{background:linear-gradient(90deg,#fff 0%, #fff 60%, rgba(107,79,42,0.03) 100%);border-bottom:1px solid #eee;padding:18px 20px;position:sticky;top:0;z-index:40}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#8b5e34,#6b4f2a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:var(--shadow)}
+    nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:#fff;box-shadow:var(--shadow);color:var(--accent)}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+    .hero{display:flex;gap:24px;align-items:center;padding:36px 0}
+    .hero-text{flex:1}
+    h1{margin:0;font-size:28px;line-height:1.05;color:var(--accent)}
+    p.lead{color:var(--muted);margin:12px 0 18px}
+    .shop-btn{background:var(--accent);color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;display:inline-block}
+    .hero-img{width:360px;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;background:#fff;padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .product-img{height:180px;border-radius:10px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;color:#bdbdbd;font-weight:700}
+    .price{font-weight:700;color:var(--accent);font-size:18px}
+    .badges{display:flex;gap:8px;font-size:12px}
+    .badge{background:#f2f2f2;padding:6px 8px;border-radius:8px;color:var(--muted)}
+    footer{padding:28px 0;margin-top:36px;border-top:1px solid #eee;background:transparent}
+    .row{display:flex;gap:18px;flex-wrap:wrap}
+    .col{flex:1;min-width:220px}
+    .search{flex:0 0 260px;padding:6px 10px;border-radius:10px;border:1px solid #e6e6e6;background:#fff}
+    .cart-btn{background:#fff;border:1px solid #e6e6e6;padding:8px 10px;border-radius:10px}
+    /* Responsive */
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.hero-img{width:100%}nav{display:none}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.brand{gap:10px}.logo{width:48px;height:48px}h1{font-size:22px}}
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal.show{display:flex}
+    .modal-card{background:#fff;border-radius:12px;padding:18px;max-width:760px;width:100%;box-shadow:var(--shadow)}
+    .close{background:#eee;border-radius:8px;padding:6px 8px;cursor:pointer;border:none}
+    .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .input, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+    .logo-text{font-weight:700;font-size:18px;color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">MH</div>
+        <div>
+          <div class="logo-text">Đồ gỗ Mạnh Huệ</div>
+          <div class="small">Nội thất gỗ cao cấp – Thiết kế tinh xảo</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#about">Về chúng tôi</a>
+        <a href="#contact">Liên hệ</a>
+        <button class="cart-btn" id="openCart">Giỏ hàng (<span id="cartCount">0</span>)</button>
+      </nav>
+      <input class="search" placeholder="Tìm sản phẩm..." id="searchBox" title="Tìm sản phẩm">
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>Đồ gỗ Mạnh Huệ — Nội thất bền đẹp, thủ công tinh xảo</h1>
+        <p class="lead">Chúng tôi cung cấp bàn ghế, tủ, kệ và đồ trang trí bằng gỗ tự nhiên, thiết kế tùy chỉnh theo yêu cầu. Giao hàng toàn quốc, bảo hành sản phẩm.</p>
+        <a class="shop-btn" href="#products">Xem sản phẩm</a>
+        <div style="margin-top:14px" class="badges">
+          <div class="badge">Miễn phí tư vấn</div>
+          <div class="badge">Giao hàng toàn quốc</div>
+          <div class="badge">Bảo hành 12 tháng</div>
+        </div>
+      </div>
+      <div class="hero-img" aria-hidden="true">
+        <!-- Simple SVG decorative image -->
+        <svg width="100%" height="100%" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="#fff"/>
+          <g transform="translate(40,30)">
+            <rect x="0" y="0" width="260" height="150" rx="12" fill="#ecd7c3" stroke="#d4b89a"></rect>
+            <rect x="18" y="18" width="80" height="20" rx="6" fill="#caa77a"></rect>
+            <rect x="110" y="18" width="120" height="20" rx="6" fill="#b5814e"></rect>
+            <rect x="18" y="60" width="212" height="70" rx="8" fill="#fff" opacity="0.7"></rect>
+            <text x="24" y="100" font-size="18" fill="#6b4f2a" font-weight="700">Bộ bàn ghế gỗ tự nhiên</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2>Sản phẩm nổi bật</h2>
+      <div class="grid" id="productGrid">
+        <!-- Product cards will be injected here -->
+      </div>
+
+      <div style="margin-top:10px" class="small">Muốn xem catalogue đầy đủ hoặc đặt làm đồ theo yêu cầu? Liên hệ với chúng tôi ở phần <a href="#contact">Liên hệ</a>.</div>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <h2>Về Đồ gỗ Mạnh Huệ</h2>
+      <div class="card row">
+        <div class="col">
+          <h3>Chất lượng & Thẩm mỹ</h3>
+          <p class="small">Vật liệu chọn lọc: gỗ sồi, gỗ gụ, gỗ tràm... xử lý chống mối mọt và cong vênh. Thiết kế kết hợp giữa truyền thống và hiện đại, phù hợp nhiều không gian.</p>
+        </div>
+        <div class="col">
+          <h3>Dịch vụ</h3>
+          <ul class="small">
+            <li>Tư vấn thiết kế miễn phí</li>
+            <li>Sản xuất theo đặt hàng</li>
+            <li>Giao hàng & lắp đặt</li>
+            <li>Bảo hành 12 tháng</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Liên hệ</h2>
+      <div class="card row">
+        <div class="col">
+          <h4>Thông tin</h4>
+          <p class="small"><strong>Đồ gỗ Mạnh Huệ</strong><br>Địa chỉ: 123 Đường Gỗ, Quận Nội Thất, Thành phố<br>Hotline: <a href="tel:+84901234567">0901 234 567</a><br>Email: info@dogomanhhue.example</p>
+          <p class="small">Giờ làm việc: 8:00 - 18:00 (T2 - CN)</p>
+        </div>
+        <div class="col">
+          <h4>Gửi yêu cầu</h4>
+          <form id="contactForm" onsubmit="event.preventDefault(); sendInquiry();">
+            <input class="input" id="name" placeholder="Họ tên" required><br><br>
+            <input class="input" id="phone" placeholder="Số điện thoại" required><br><br>
+            <textarea id="message" class="input" rows="4" placeholder="Mô tả yêu cầu (kích thước, loại gỗ, ngân sách...)"></textarea><br><br>
+            <button class="btn" type="submit">Gửi yêu cầu</button>
+          </form>
+          <div id="formMsg" class="small" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="row container" style="align-items:flex-start;gap:28px;padding-top:12px">
+        <div class="col">
+          <strong>Đồ gỗ Mạnh Huệ</strong>
+          <div class="small">Thiết kế & Sản xuất đồ gỗ nội thất.</div>
+        </div>
+        <div class="col">
+          <div class="small"><strong>Chính sách</strong></div>
+          <div class="small">Bảo hành 12 tháng · Đổi trả trong 7 ngày (điều kiện áp dụng)</div>
+        </div>
+        <div class="col">
+          <div class="small"><strong>Thanh toán</strong></div>
+          <div class="small">Thanh toán tại nhà, chuyển khoản, hoặc thanh toán khi nhận hàng.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: Cart -->
+  <div id="cartModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Giỏ hàng</h3>
+        <button class="close" onclick="toggleCart()">Đóng</button>
+      </div>
+      <div id="cartList" style="margin-top:12px"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+        <div class="small">Tổng:</div>
+        <div class="price" id="cartTotal">0₫</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="checkout()">Thanh toán</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Product quick view -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex;gap:14px">
+        <div style="flex:1">
+          <div id="modalImg" style="height:220px;border-radius:10px;background:#f6f6f6;display:flex;align-items:center;justify-content:center">Hình</div>
+        </div>
+        <div style="flex:1">
+          <h3 id="modalTitle">Tiêu đề</h3>
+          <div class="price" id="modalPrice">0₫</div>
+          <p class="small" id="modalDesc">Mô tả ngắn</p>
+          <div style="margin-top:10px">
+            <label>Số lượng</label><br>
+            <input id="qty" class="input" value="1" type="number" min="1" style="width:120px">
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="addToCartFromModal()">Thêm vào giỏ</button>
+            <button class="close" onclick="closeProductModal()">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample product data (you can replace or expand)
+    const products = [
+      {id:1, title:"Bộ bàn ăn 6 ghế - Gỗ sồi", price:4500000, desc:"Bộ bàn ăn 6 ghế, gỗ sồi, hoàn thiện sơn lót chống ẩm. Kích thước tiêu chuẩn."},
+      {id:2, title:"Tủ kệ TV - Gỗ gụ", price:3200000, desc:"Tủ kệ TV phong cách hiện đại, nhiều ngăn, màu nâu gụ sang trọng."},
+      {id:3, title:"Bàn trà - Gỗ óc chó", price:2800000, desc:"Bàn trà nhỏ gọn, mặt gỗ óc chó tự nhiên, chân kim loại."},
+      {id:4, title:"Giường ngủ - Gỗ thông", price:6200000, desc:"Giường cỡ Queen, đầu giường bọc nệm, gỗ xử lý chống cong vênh."},
+      {id:5, title:"Tủ áo 2 cánh - Gỗ xoan đào", price:5400000, desc:"Tủ áo 2 cánh, nhiều không gian lưu trữ, hoàn thiện mịn."},
+      {id:6, title:"Kệ sách đứng - Gỗ tràm", price:1200000, desc:"Kệ sách nhiều tầng, thiết kế tối giản, phù hợp phòng làm việc."}
+    ];
+
+    // Utility: format VND
+    function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "₫"; }
+
+    // Render products
+    const grid = document.getElementById('productGrid');
+    function renderProducts(list){
+      grid.innerHTML = "";
+      list.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = "card";
+        card.innerHTML = `
+          <div class="product-img" aria-hidden="true">
+            <svg width="80%" height="80%" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="200" height="140" rx="10" fill="#efefef"></rect>
+              <text x="14" y="78" font-size="14" fill="#b0b0b0">${p.title}</text>
+            </svg>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">${p.title}</div>
+              <div class="price">${fmt(p.price)}</div>
+            </div>
+            <div class="small" style="margin-top:6px">${p.desc}</div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+            <button class="close" onclick="openProduct(${p.id})">Xem</button>
+            <button class="btn" onclick="addToCart(${p.id},1)">Thêm vào giỏ</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderProducts(products);
+
+    // Search
+    document.getElementById('searchBox').addEventListener('input', e=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) renderProducts(products);
+      else renderProducts(products.filter(p=>p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+    });
+
+    // Product modal
+    const productModal = document.getElementById('productModal');
+    function openProduct(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalPrice').textContent = fmt(p.price);
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('qty').value = 1;
+      productModal.classList.add('show');
+      productModal.setAttribute('aria-hidden','false');
+      productModal.dataset.pid = id;
+    }
+    function closeProductModal(){ productModal.classList.remove('show'); productModal.setAttribute('aria-hidden','true'); delete productModal.dataset.pid; }
+
+    // Cart functionality (simple, local only)
+    let cart = [];
+    const cartModal = document.getElementById('cartModal');
+    function addToCart(id, qty){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      const item = cart.find(i=>i.id===id);
+      if(item) item.qty += qty;
+      else cart.push({id:id, title:p.title, price:p.price, qty:qty});
+      updateCartUI();
+      alert('Đã thêm "'+p.title+'" vào giỏ hàng.');
+    }
+    function addToCartFromModal(){
+      const id = parseInt(productModal.dataset.pid);
+      const qty = Math.max(1, parseInt(document.getElementById('qty').value)||1);
+      addToCart(id, qty);
+      closeProductModal();
+    }
+    function updateCartUI(){
+      const list = document.getElementById('cartList');
+      list.innerHTML = "";
+      let total = 0;
+      cart.forEach(i=>{
+        total += i.price * i.qty;
+        const el = document.createElement('div');
+        el.style.display = 'flex';
+        el.style.justifyContent = 'space-between';
+        el.style.alignItems = 'center';
+        el.style.marginBottom = '8px';
+        el.innerHTML = `<div><strong>${i.title}</strong><div class="small">${i.qty} x ${fmt(i.price)}</div></div><div style="text-align:right"><div>${fmt(i.price*i.qty)}</div><div style="margin-top:6px"><button class="close" onclick="removeFromCart(${i.id})">X</button></div></div>`;
+        list.appendChild(el);
+      });
+      document.getElementById('cartTotal').textContent = fmt(total);
+      document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+      if(cart.length===0) list.innerHTML = '<div class="small">Giỏ hàng trống.</div>';
+    }
+    function removeFromCart(id){
+      cart = cart.filter(i=>i.id!==id);
+      updateCartUI();
+    }
+    function toggleCart(){ cartModal.classList.toggle('show'); cartModal.setAttribute('aria-hidden', cartModal.classList.contains('show') ? 'false' : 'true'); updateCartUI(); }
+    document.getElementById('openCart').addEventListener('click', toggleCart);
+
+    function checkout(){
+      if(cart.length===0){ alert('Giỏ hàng trống.'); return; }
+      // Simple mock checkout
+      const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      alert('Cảm ơn! Tổng đơn hàng: ' + fmt(total) + '\\nChúng tôi sẽ liên hệ bạn để xác nhận và giao hàng.');
+      cart = []; updateCartUI(); toggleCart();
+    }
+
+    // Contact form (mock)
+    function sendInquiry(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !phone){ document.getElementById('formMsg').textContent = 'Vui lòng nhập tên và số điện thoại.'; return; }
+      document.getElementById('formMsg').textContent = 'Cảm ơn ' + name + '. Yêu cầu của bạn đã được gửi. Chúng tôi sẽ liên hệ sớm.';
+      document.getElementById('contactForm').reset();
+    }
+
+    // Close modals by clicking background
+    document.querySelectorAll('.modal').forEach(m=>{
+      m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('show'); });
+    });
+
+  </script>
+</body>
+</html>
